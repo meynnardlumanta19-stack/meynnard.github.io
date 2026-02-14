@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For you Ely</title>
+<link href="http://192.168.100.13/index.html">
+
+<!-- Great Vibes Font -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body { 
+  margin:0; 
+  font-family:"Great Vibes", cursive; 
+  text-align:center; 
+  background:linear-gradient(135deg,#ffe6f0,#ff80bf); 
+  overflow-x:hidden; 
+}
+
+.hidden { display:none; }
+
+.fade { opacity:0; transition:opacity 0.6s ease; }
+.fade.show { opacity:1; }
+
+button { 
+  padding:10px 20px; 
+  border:none; 
+  border-radius:30px; 
+  background:#e91e63; 
+  color:white; 
+  cursor:pointer; 
+  margin:10px; 
+  transition:0.3s; 
+}
+
+#yesBtn.grow {
+  transform: scale(1.2);
+  background:#4CAF50;
+}
+
+section { padding:20px; }
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:15px;
+}
+
+.gallery-item img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:15px;
+  cursor:pointer;
+  transition:transform 0.3s ease;
+}
+
+.gallery-item img:hover { transform:scale(1.05); }
+
+#lightbox {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+#lightbox img {
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+}
+
+.confetti {
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:red;
+  top:0;
+  animation:fall 3s linear forwards;
+  z-index:9999;
+}
+
+@keyframes fall {
+  to { transform:translateY(100vh) rotate(720deg); opacity:0; }
+}
+
+.valentine-title {
+  font-size: 28px;
+  color: #d81b60;
+  text-shadow: 0 0 10px rgba(255, 0, 102, 0.6);
+}
+
+.love-letter {
+  width: 85%;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  font-size: 18px;
+  color: #880e4f;
+  min-height: 150px;
+}
+
+#typewriter::after {
+  content: "|";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Prevent scroll on first and second sections */
+#initialMessage, #valentineQuestion {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Clean Header Layout */
+.header-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 30px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Bigger text and buttons */
+#valentineQuestion h2 {
+  font-size: 60px;
+}
+
+#valentineQuestion button {
+  font-size: 30px;
+  padding: 18px 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="initialMessage" class="fade show" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh;">
+  <h1 style="font-size:52px; margin-bottom:20px; color:#d81b60; text-shadow: 0 0 15px rgba(255, 0, 102, 0.5);">
+    Happy Valentine's Day Ely 💖
+  </h1>
+  <button id="continueBtn" style="font-size:22px; padding:12px 28px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);">
+    Continue
+  </button>
+</div>
+
+<div id="valentineQuestion" class="fade hidden">
+  <div class="header-wrap">
+    <h2>Will you be my Valentine? 💕</h2>
+    <div class="btn-row">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+</div>
+
+<div id="step2" class="fade hidden">
+  <div class="header-wrap">
+    <h1>YAY!!! 🎉</h1>
+    <video controls width="70%">
+      <source src="6be936fd-ad64-4e67-8b89-e1b0ea86d5b8.mp4" type="video/mp4">
+    </video>
+    <button id="continueBtn2">Continue 💖</button>
+  </div>
+</div>
+
+<div id="mainContent" class="fade hidden">
+
+<nav>
+  <button style="font-size:30px;" onclick="showSection('message')">Message 💌</button>
+  <button style="font-size:30px;" onclick="showSection('music')">Music 🎵</button>
+  <button style="font-size:30px;" onclick="showSection('gallery')">Gallery 🖼️</button>
+  <button style="font-size:30px;" onclick="showSection('notes')">Notes 📝</button>
+</nav>
+
+<section id="message">
+  <h2 class="valentine-title">A special place just for you ely</h2>
+  <div class="love-letter">
+    <p id="typewriter" style="font-size:50px;"></p>
+  </div>
+</section>
+
+<section id="music" style="display:none;">
+  <h2>Sinta - Rob Deniel</h2>
+  <audio controls style="width:90%;">
+    <source src="Rob Deniel - Sinta (Official Lyric Visualizer).mp3">
+  </audio>
+
+  <h2>How Deep Is Your Love - Bee Gees</h2>
+  <audio controls style="width:90%;">
+    <source src="Bee Gees - How Deep Is Your Love (Official Video).mp3">
+  </audio>
+
+  <h2>Ikaw Nga - South Border</h2>
+  <audio controls style="width:90%;">
+    <source src="South Border - Ikaw Nga (Michael Pangilinan cover)(Lyrics).mp3">
+  </audio>
+
+  <h2>Thinking Out Loud - Ed Sheeran</h2>
+  <audio controls style="width:90%;">
+    <source src="Ed Sheeran - Thinking Out Loud (Official Music Video).mp3">
+  </audio>
+
+  <h2>How Would You Feel - Ed Sheeran</h2>
+  <audio controls style="width:90%;">
+    <source src="Ed Sheeran - How Would You Feel (Paean) [Official Audio] - Ed Sheeran.mp3">
+  </audio>
+
+  <h2>Come Inside of My Heart - IV of Spades</h2>
+  <audio controls style="width:90%;">
+    <source src="IV OF SPADES - Come Inside Of My Heart (Lyrics).mp3">
+  </audio>
+</section>
+
+<section id="gallery" style="display:none;">
+  <h2>Our Moments 📷</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="3d74b242-af51-4e85-903f-bad08bf2b2ee.jpg"></div>
+    <div class="gallery-item"><img src="4e8b975a-3d57-468f-a69e-1f5f8b5d52b6.jpg"></div>
+    <div class="gallery-item"><img src="6e847713-cb6a-4c61-b7f2-3859e679f492.jpg"></div>
+    <div class="gallery-item"><img src="7cb01d17-3142-4615-a155-032aaf79e82e.jpg"></div>
+    <div class="gallery-item"><img src="16fb3666-f72a-4cf0-819b-1abb1c5602db.jpg"></div>
+    <div class="gallery-item"><img src="52c68df7-39cc-4520-919c-0488eb2fdb54.jpg"></div>
+    <div class="gallery-item"><img src="68fa8483-40e1-4d48-b111-d8df6f49c3fd.jpg"></div>
+    <div class="gallery-item"><img src="412ac585-3f75-4d67-9530-45e4e90a669a.jpg"></div>
+    <div class="gallery-item"><img src="608b07b7-5afb-44e0-afb9-b9ee8ffd644f.jpg"></div>
+    <div class="gallery-item"><img src="a120bcd1-b9f5-4118-98de-cce28c497977.jpg"></div>
+    <div class="gallery-item"><img src="adb026a3-d128-4f93-a828-97fee0ea2c60.jpg"></div>
+    <div class="gallery-item"><img src="f560e61b-7f14-4b23-9f66-bc7d9feb08e6.jpg"></div>
+  </div>
+</section>
+
+<section id="notes" style="display:none;">
+  <h2>Love Notes</h2>
+  <textarea style="width:90%;height:120px;"></textarea>
+</section>
+
+</div>
+
+<div id="lightbox">
+  <img id="lightboxImg">
+</div>
+
+<script>
+const initialMessage = document.getElementById("initialMessage");
+const valentineQuestion = document.getElementById("valentineQuestion");
+const step2 = document.getElementById("step2");
+const mainContent = document.getElementById("mainContent");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+function fadeOut(element, callback){
+  element.classList.remove("show");
+  setTimeout(()=>{
+    element.classList.add("hidden");
+    if(callback) callback();
+  },600);
+}
+
+function fadeIn(element){
+  element.classList.remove("hidden");
+  setTimeout(()=> element.classList.add("show"),10);
+}
+
+document.getElementById("continueBtn").onclick = ()=>{
+  fadeOut(initialMessage, ()=> fadeIn(valentineQuestion));
+};
+
+yesBtn.onclick = ()=>{
+  createConfetti();
+  fadeOut(valentineQuestion, ()=> fadeIn(step2));
+};
+
+document.getElementById("continueBtn2").onclick = ()=>{
+  fadeOut(step2, ()=> fadeIn(mainContent));
+};
+
+/* Moving No Button Logic */
+let noClickCount = 0;
+
+const noTexts = [
+"are you sure?",
+"luhh",
+"luhh ely",
+"huhu",
+"no jud?",
+"no chance jud",
+"naurr",
+"think again",
+"sure na jud na?",
+"last chance 😢"
+];
+
+noBtn.onclick = ()=>{
+  noClickCount++;
+  if(noClickCount <= 10){
+    noBtn.innerText = noTexts[noClickCount - 1];
+  }
+
+  // Move no button every click
+  noBtn.style.position = "relative";
+  noBtn.style.left = Math.random() * 200 - 100 + "px";
+  noBtn.style.top = Math.random() * 200 - 100 + "px";
+
+  // Grow yes button every click
+  yesBtn.style.transform = 'scale(' + (1 + noClickCount * 0.15) + ')';
+  yesBtn.style.background = "#4CAF50";
+};
+
+/* Confetti */
+function createConfetti(){
+  for(let i=0;i<100;i++){
+    const confetti=document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.style.left=Math.random()*100+"vw";
+    confetti.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    confetti.style.animationDuration=(Math.random()*2+2)+"s";
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),3000);
+  }
+}
+
+/* Lightbox */
+const lightbox=document.getElementById("lightbox");
+const lightboxImg=document.getElementById("lightboxImg");
+
+document.querySelectorAll(".gallery-item img").forEach(img=>{
+  img.addEventListener("click",()=>{
+    lightbox.style.display="flex";
+    lightboxImg.src=img.src;
+  });
+});
+
+lightbox.addEventListener("click",()=>{
+  lightbox.style.display="none";
+});
+
+/* Typewriter */
+const messageText = `Happy Valentine's Day, Ely ❤️
+
+I'm glad we met, unexpexted yarn? awh HAHAHAH smile sa b.
+First of all wa ko nag expect nga maka himo ko ani nga website bitaw
+kay actually HTML ni gamit nga code po which is for website and kining language
+HTML is sunod abli pa sa  klase i tudlo namo pero nakantigo ko og himo
+just for you. I love coding mas pud so advance study gamay hehe, bitaw 
+this is my first HTML website i've ever created (first time inthe history awh)
+mao ni nga code ahung pasabot nimo nga prototype hehe. 13 days ko sigi og code ani
+nya mo abot og mga ala 1 or 2 lge kay arang ka kuti ni nga code need og more
+time and apatience, but luckily nahuman ra jud hehe. Thank you for excisting ely,
+you mean a lot to me i appreceate every moment with you. Padayon ra gihapon sa atong
+pag skuyla and i wisg nga ma successfull ka ely i always talk God about you, di sa pag
+hinambog ha hehe. Laban ra gihapon ta, and i wish we all win in life. Di nalng naho 
+tas-on kay basin excited na ka mo explore ani nga website hehe. Thank you for your 
+time reading this Ely.
+
+From: Tan
+ 💖`;
+
+let i = 0;
+const speed = 50;
+const typewriter = document.getElementById("typewriter");
+
+function startTypewriter() {
+  if (i < messageText.length) {
+    typewriter.innerHTML += messageText.charAt(i);
+    i++;
+    setTimeout(startTypewriter, speed);
+  }
+}
+
+function showSection(id){
+  document.querySelectorAll("section").forEach(sec=>sec.style.display="none");
+  document.getElementById(id).style.display="block";
+
+  if(id === "message"){
+    typewriter.innerHTML = "";
+    i = 0;
+    startTypewriter();
+  }
+}
+</script>
+
+</body>
+</html>
